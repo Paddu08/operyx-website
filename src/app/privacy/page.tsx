@@ -1,23 +1,24 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/primitives/Section";
 import { Reveal } from "@/components/primitives/Reveal";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description: `Privacy policy for ${siteConfig.name} — how we handle information on operyxai.com and in our services.`,
-};
+  path: "/privacy",
+});
 
 const sections = [
   {
     title: "Who we are",
-    body: `${siteConfig.legalName} ("Operyx AI," "we," "us") provides enterprise AI platforms for healthcare and supply chain organizations. Our registered office is in Chennai, Tamil Nadu, India. Contact: ${siteConfig.email}.`,
+    body: `${siteConfig.legalName} ("Operyx AI," "we," "us") provides custom AI and enterprise engineering services. Our registered office is in Chennai, Tamil Nadu, India. Contact: ${siteConfig.email}.`,
   },
   {
     title: "Information we collect",
-    body: "When you visit our website, request a demo, or contact us, we may collect information you provide (such as name, email, company, and message content) and standard technical data (such as IP address, browser type, and pages viewed) through cookies or similar technologies where applicable.",
+    body: "When you visit our website, request a demo, or contact us, we may collect information you provide (such as name, email, company, country, project details and message content), how you reached us (landing page, referring site and campaign tags) and standard technical data (such as IP address, browser type, and pages viewed) through cookies or similar technologies where applicable. Analytics cookies are used only if you accept them. Do not send patient or other sensitive personal information through our website forms.",
   },
   {
     title: "How we use information",
@@ -29,7 +30,7 @@ const sections = [
   },
   {
     title: "Third parties",
-    body: "We may use service providers (such as hosting, email, and analytics) that process data on our behalf under contractual safeguards. Our technology partners (e.g., data platform integrations) are distinct from customer relationships and are referenced only as integration partners.",
+    body: "We use service providers, including Web3Forms to deliver website enquiries, and may use hosting, email and analytics providers, which process data on our behalf under contractual safeguards. Our technology partners (e.g., data platform integrations) are distinct from customer relationships and are referenced only as integration partners.",
   },
   {
     title: "Your rights",
@@ -51,7 +52,7 @@ export default function PrivacyPage() {
       />
       <Section>
         <p className="text-sm text-muted-foreground">
-          Effective date: July 28, 2026 · Last updated: July 28, 2026
+          Effective date: July 28, 2026 · Last updated: December 21, 2026
         </p>
         <div className="mt-10 space-y-10">
           {sections.map((section, i) => (

@@ -8,7 +8,7 @@ export function SolutionsOverview() {
   return (
     <Section id="solutions">
       <Reveal>
-        <p className="text-sm font-medium uppercase tracking-[0.18em] text-cyan">
+        <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
           Solutions
         </p>
         <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
@@ -19,7 +19,7 @@ export function SolutionsOverview() {
         <Reveal>
           <Link href="/solutions/healthcare-ai" className="block h-full">
             <GradientBorder className="h-full">
-              <Activity className="h-8 w-8 text-royal" />
+              <Activity className="h-8 w-8 text-primary" />
               <h3 className="mt-4 text-2xl font-semibold">Healthcare AI</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Clinical documentation, care operations, and quality workflows
@@ -34,7 +34,7 @@ export function SolutionsOverview() {
         <Reveal delay={0.08}>
           <Link href="/solutions/supply-chain-ai" className="block h-full">
             <GradientBorder className="h-full">
-              <Truck className="h-8 w-8 text-emerald" />
+              <Truck className="h-8 w-8 text-primary" />
               <h3 className="mt-4 text-2xl font-semibold">Supply Chain AI</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Demand sensing, inventory intelligence, and exception playbooks

@@ -7,23 +7,22 @@ export function HomeCTA() {
   return (
     <Section>
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-brand-gradient p-8 text-white md:p-11">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.25),transparent_45%)]" />
+        <div className="relative overflow-hidden rounded-3xl bg-[#101B35] p-8 text-white md:p-11">
           <div className="relative max-w-2xl">
             <h2 className="text-3xl font-semibold md:text-4xl">
-              Ready to see Operyx on your workflows?
+              Have an AI initiative in mind?
             </h2>
             <p className="mt-3 text-white/85">
-              Book a demo with our team or reach out for a tailored architecture
-              conversation.
+              Let&apos;s understand your requirements and explore how a customized AI
+              solution can create measurable business value.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button
                 asChild
                 size="lg"
-                className="bg-white text-navy hover:bg-white/90"
+                className="bg-white text-[#101B35] hover:bg-white/90"
               >
-                <Link href="/request-demo">Request Demo</Link>
+                <Link href="/contact">Start a Conversation</Link>
               </Button>
               <Button
                 asChild
@@ -31,7 +30,7 @@ export function HomeCTA() {
                 variant="outline"
                 className="border-white/40 bg-transparent text-white hover:bg-white/10"
               >
-                <Link href="/contact">Contact us</Link>
+                <Link href="/partnerships">Become a Technology Partner</Link>
               </Button>
             </div>
           </div>

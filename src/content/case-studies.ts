@@ -15,14 +15,14 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "global-healthcare-network",
-    title: "Global Healthcare Network",
+    title: "Clinical Documentation & Care Operations",
     industry: "Healthcare",
     summary:
       "Unified clinical documentation and care-ops intelligence across multi-region facilities.",
     challenge:
       "Fragmented EHR workflows and inconsistent documentation quality slowed care coordination across regional hospitals.",
     solution:
-      "Deployed Operyx Healthcare AI for clinical documentation assistance, pathway recommendations, and operational dashboards with human-in-the-loop review.",
+      "Operyx Healthcare AI for clinical documentation assistance, pathway recommendations, and operational dashboards with human-in-the-loop review.",
     approach: [
       "Secure RAG over approved clinical knowledge bases",
       "Role-based access aligned to care teams",
@@ -41,7 +41,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "multi-specialty-hospital-group",
-    title: "Multi-Specialty Hospital Group",
+    title: "Discharge Summary Drafting",
     industry: "Healthcare",
     summary:
       "AI-assisted discharge summaries and quality reviews for a multi-specialty hospital group.",
@@ -67,7 +67,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "regional-logistics-provider",
-    title: "Regional Logistics Provider",
+    title: "Logistics Exception Management",
     industry: "Supply Chain",
     summary:
       "Demand sensing and exception management for a regional logistics network.",
@@ -93,7 +93,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "manufacturing-enterprise",
-    title: "Manufacturing Enterprise",
+    title: "Inventory & Supplier Risk Planning",
     industry: "Manufacturing",
     summary:
       "Inventory intelligence and supplier risk monitoring for discrete manufacturing.",
@@ -119,7 +119,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "retail-distribution-company",
-    title: "Retail Distribution Company",
+    title: "Retail Fulfilment Allocation",
     industry: "Retail",
     summary:
       "Omnichannel fulfillment intelligence for a retail distribution network.",
@@ -145,7 +145,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "pharmaceutical-organization",
-    title: "Pharmaceutical Organization",
+    title: "Cold-Chain Monitoring",
     industry: "Life Sciences",
     summary:
       "Cold-chain and compliance-aware logistics intelligence for pharma distribution.",
@@ -171,7 +171,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "enterprise-supply-chain-network",
-    title: "Enterprise Supply Chain Network",
+    title: "Multi-Tier Supply Visibility",
     industry: "Supply Chain",
     summary:
       "End-to-end visibility and AI planning across a multi-tier enterprise supply network.",

@@ -17,7 +17,7 @@ function MockPanel({
       <div className="p-5">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-sm font-semibold">{title}</h3>
-          <span className="rounded-full bg-emerald/15 px-2 py-0.5 text-[10px] font-medium text-emerald">
+          <span className="rounded-full bg-emerald/15 px-2 py-0.5 text-[10px] font-medium text-primary">
             LIVE
           </span>
         </div>
@@ -55,7 +55,7 @@ export function ProductMockups() {
   return (
     <Section>
       <Reveal>
-        <p className="text-sm font-medium uppercase tracking-[0.18em] text-cyan">
+        <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
           Product screens
         </p>
         <h2 className="mt-3 max-w-2xl text-3xl font-semibold md:text-4xl">

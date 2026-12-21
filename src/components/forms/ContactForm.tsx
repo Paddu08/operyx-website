@@ -1,124 +1,141 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
+import { submitForm } from "@/lib/submit";
+
+type Kind = "project" | "partnership" | "general";
 
 const field =
-  "w-full rounded-xl border border-[var(--glass-border)] bg-[var(--glass)] px-3 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "w-full rounded-xl border border-[#7b879b] bg-background px-3 py-3 text-base text-foreground aria-[invalid=true]:border-red-600";
 
-const industries = [
-  "Healthcare",
-  "Life Sciences & Pharma",
-  "Logistics & 3PL",
-  "Manufacturing",
-  "Retail Distribution",
-  "Enterprise Supply Network",
-  "Other",
-];
+const categories = ["Custom AI", "Agentic AI", "Voice AI", "Workflow Automation", "Healthcare AI", "Data Engineering", "Cloud Modernisation", "Supply Chain AI", "Other"];
+const partnerTypes = ["White-label AI development", "Implementation partnership", "Specialist capacity", "Other"];
+const budgets = ["Under US$10,000", "US$10,000 to 25,000", "US$25,000 to 100,000", "Over US$100,000", "Not decided"];
+const timelines = ["Within 1 month", "1 to 3 months", "3 to 6 months", "More than 6 months", "Exploring options"];
 
-export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [error, setError] = useState("");
+const copy: Record<Kind, { title: string; message: string; subject: string }> = {
+  project: { title: "Discuss your AI project", message: "Project description or business challenge", subject: "New project enquiry" },
+  partnership: { title: "Partner enquiry", message: "How would you like to work together?", subject: "New partnership enquiry" },
+  general: { title: "Contact us", message: "Message", subject: "New general enquiry" },
+};
+
+/** Project, partnership and general enquiries. Pass `kind` to fix the type. */
+export function ContactForm({ kind: fixedKind }: { kind?: Kind }) {
+  const router = useRouter();
+  const started = useRef(false);
+  const [kind, setKind] = useState<Kind>(fixedKind ?? "project");
+  const [pending, setPending] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [formError, setFormError] = useState("");
+
+  function onFocus() {
+    if (started.current) return;
+    started.current = true;
+    track("contact_form_start", { form_type: kind });
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("loading");
-    setError("");
-    const form = new FormData(e.currentTarget);
-    const payload = Object.fromEntries(form.entries());
-
+    const form = e.currentTarget;
+    const { botcheck, ...values } = Object.fromEntries(new FormData(form));
+    setPending(true);
+    setFormError("");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Submission failed");
+      const { enquirySchema } = await import("@/lib/enquiry");
+      const parsed = enquirySchema.safeParse({ ...values, kind });
+      if (!parsed.success) {
+        const next: Record<string, string> = {};
+        for (const issue of parsed.error.issues) next[String(issue.path[0])] ??= issue.message;
+        setErrors(next);
+        form.querySelector<HTMLElement>(Object.keys(next).map((n) => `[name="${n}"]`).join(","))?.focus();
+        return;
       }
-      setStatus("success");
-      e.currentTarget.reset();
+      setErrors({});
+      await submitForm(`${copy[kind].subject} - Operyx AI`, { ...parsed.data, ...(botcheck ? { botcheck: true } : {}) });
+      track(kind === "partnership" ? "partnership_form_submit" : "contact_form_submit", { form_type: kind });
+      router.push("/thank-you");
     } catch (err) {
-      setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      setFormError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setPending(false);
     }
   }
 
-  if (status === "success") {
-    return (
-      <div className="glass rounded-2xl p-8 text-center">
-        <h3 className="text-xl font-semibold">Message received</h3>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Thanks for reaching out. Our team will respond shortly.
-        </p>
-        <Button className="mt-6" variant="secondary" onClick={() => setStatus("idle")}>
-          Send another message
-        </Button>
-      </div>
-    );
-  }
+  const aria = (name: string) => ({
+    "aria-invalid": Boolean(errors[name]),
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+  });
+  const error = (name: string) =>
+    errors[name] ? <span id={`${name}-error`} className="mt-1 block text-sm text-red-700 dark:text-red-300">{errors[name]}</span> : null;
+  const text = (name: string, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <label className="block text-sm font-medium">
+      <span className="mb-1.5 block">{label}</span>
+      <input className={field} name={name} {...aria(name)} {...props} />
+      {error(name)}
+    </label>
+  );
+  const select = (name: string, label: string, options: string[]) => (
+    <label className="block text-sm font-medium">
+      <span className="mb-1.5 block">{label}</span>
+      <select className={field} name={name} defaultValue="">
+        <option value="">Select an option</option>
+        {options.map((o) => <option key={o}>{o}</option>)}
+      </select>
+    </label>
+  );
 
   return (
-    <form onSubmit={onSubmit} className="glass space-y-4 rounded-2xl p-6 md:p-8">
+    <form onSubmit={onSubmit} onFocus={onFocus} noValidate className="glass space-y-5 rounded-2xl p-6 md:p-8">
       <div>
-        <h2 className="text-lg font-semibold">Send a message</h2>
+        <h2 className="text-xl font-semibold">{copy[kind].title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Tell us about your use case — we typically respond within one business day.
+          Fields marked * are required. Do not include patient or other sensitive personal information.
         </p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm">
-          <span className="mb-1.5 block text-muted-foreground">Name</span>
-          <input className={field} name="name" required minLength={2} autoComplete="name" />
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
+      {!fixedKind && (
+        <label className="block text-sm font-medium">
+          <span className="mb-1.5 block">Enquiry type</span>
+          <select className={field} value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
+            <option value="project">Project enquiry</option>
+            <option value="partnership">Technology partnership</option>
+            <option value="general">General contact</option>
+          </select>
         </label>
-        <label className="block text-sm">
-          <span className="mb-1.5 block text-muted-foreground">Email</span>
-          <input className={field} name="email" type="email" required autoComplete="email" />
-        </label>
-        <label className="block text-sm">
-          <span className="mb-1.5 block text-muted-foreground">Phone</span>
-          <input className={field} name="phone" required autoComplete="tel" />
-        </label>
-        <label className="block text-sm">
-          <span className="mb-1.5 block text-muted-foreground">Company</span>
-          <input className={field} name="company" required autoComplete="organization" />
-        </label>
+      )}
+      <div className="grid gap-5 sm:grid-cols-2">
+        {text("name", "Full name *", { autoComplete: "name", required: true })}
+        {text("email", "Business email *", { type: "email", autoComplete: "email", required: true })}
+        {text("company", "Company name", { autoComplete: "organization" })}
+        {text("country", "Country", { autoComplete: "country-name" })}
+        {text("phone", "Phone", { type: "tel", autoComplete: "tel" })}
+        {kind === "project" && select("category", "Project category", categories)}
+        {kind === "partnership" && select("category", "Partnership type", partnerTypes)}
+        {kind === "project" && select("budget", "Budget range (optional)", budgets)}
+        {kind === "project" && select("timeline", "Expected timeline", timelines)}
       </div>
-      <label className="block text-sm">
-        <span className="mb-1.5 block text-muted-foreground">Industry</span>
-        <select className={field} name="industry" required defaultValue="">
-          <option value="" disabled>
-            Select industry
-          </option>
-          {industries.map((ind) => (
-            <option key={ind} value={ind}>
-              {ind}
-            </option>
-          ))}
-        </select>
+      <label className="block text-sm font-medium">
+        <span className="mb-1.5 block">{copy[kind].message} *</span>
+        <textarea className={`${field} min-h-[140px] resize-y`} name="message" required maxLength={4000} {...aria("message")} />
+        {error("message")}
       </label>
-      <label className="block text-sm">
-        <span className="mb-1.5 block text-muted-foreground">Message</span>
-        <textarea
-          className={cn(field, "min-h-[120px] resize-y")}
-          name="message"
-          required
-          minLength={10}
-          placeholder="What workflow or challenge should we discuss?"
-        />
-      </label>
-      <input
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
-        className="absolute left-[-9999px] h-0 w-0 opacity-0"
-        aria-hidden
-      />
-      {status === "error" && <p className="text-sm text-red-400">{error}</p>}
-      <Button type="submit" disabled={status === "loading"} className="w-full sm:w-auto">
-        {status === "loading" ? "Sending…" : "Send message"}
+      <div>
+        <label className="flex items-start gap-3 text-sm">
+          <input type="checkbox" name="consent" value="yes" required className="mt-0.5 h-5 w-5 shrink-0 accent-[#2457E6]" {...aria("consent")} />
+          <span>
+            I agree that Operyx AI may use these details to respond to my enquiry, as described in the{" "}
+            <Link href="/privacy" className="text-primary underline">privacy policy</Link>. *
+          </span>
+        </label>
+        {error("consent")}
+      </div>
+      {formError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{formError}</p>}
+      <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
+        {pending ? "Sending…" : "Send enquiry"}
       </Button>
     </form>
   );

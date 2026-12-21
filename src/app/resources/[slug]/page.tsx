@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/primitives/Section";
 import { GlassCard } from "@/components/primitives/GlassCard";
@@ -23,10 +25,12 @@ export async function generateMetadata({
   const resource = getResource(slug);
   if (!resource) return { title: "Resource" };
 
-  return {
+  return pageMetadata({
     title: resource.title,
     description: resource.excerpt,
-  };
+    path: `/resources/${slug}`,
+    type: "article",
+  });
 }
 
 export default async function ResourceDetailPage({ params }: PageProps) {
@@ -36,6 +40,7 @@ export default async function ResourceDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <Breadcrumbs items={[{ name: "Resources", path: "/resources" }, { name: resource.title, path: `/resources/${resource.slug}` }]} />
       <PageHero
         eyebrow={resource.type}
         title={resource.title}

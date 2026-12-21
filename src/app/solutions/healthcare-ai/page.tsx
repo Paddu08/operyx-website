@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/primitives/Section";
 import { GlassCard } from "@/components/primitives/GlassCard";
@@ -6,11 +6,12 @@ import { Reveal } from "@/components/primitives/Reveal";
 import Link from "next/link";
 import { caseStudies } from "@/content/case-studies";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Healthcare AI",
   description:
-    "Clinical documentation, care operations, and quality workflows with HIPAA-aligned architecture.",
-};
+    "Clinical documentation, care operations, and quality workflows with human review.",
+  path: "/solutions/healthcare-ai",
+});
 
 const modules = [
   "Clinical documentation copilots",
@@ -36,8 +37,8 @@ export default function HealthcareAIPage() {
       <PageHero
         eyebrow="Solutions"
         title="Healthcare AI"
-        description="Production assistants for clinical documentation and care operations—designed with HIPAA-aligned architecture and human-in-the-loop controls."
-        cta={{ href: "/request-demo", label: "Request a healthcare demo" }}
+        description="Production assistants for clinical documentation and care operations—designed with human-in-the-loop controls."
+        cta={{ href: "/contact", label: "Discuss Your AI Project" }}
       />
       <Section>
         <h2 className="text-2xl font-semibold">Modules</h2>
@@ -51,7 +52,7 @@ export default function HealthcareAIPage() {
           ))}
         </div>
       </Section>
-      <Section className="bg-[var(--navy)]/5 dark:bg-white/[0.02]">
+      <Section className="section-alt">
         <h2 className="text-2xl font-semibold">Benefits</h2>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {benefits.map((b) => (
@@ -62,12 +63,12 @@ export default function HealthcareAIPage() {
         </ul>
       </Section>
       <Section>
-        <h2 className="text-2xl font-semibold">Related anonymous case studies</h2>
+        <h2 className="text-2xl font-semibold">Related solution demonstrations</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {related.map((c) => (
             <Link key={c.slug} href={`/case-studies/${c.slug}`}>
               <GlassCard>
-                <p className="text-xs uppercase tracking-[0.14em] text-cyan">{c.industry}</p>
+                <p className="text-xs uppercase tracking-[0.14em] text-primary">{c.industry}</p>
                 <h3 className="mt-2 font-semibold">{c.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{c.summary}</p>
               </GlassCard>

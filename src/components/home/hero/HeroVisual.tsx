@@ -1,14 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   motion,
   useSpring,
   useTransform,
   type MotionStyle,
 } from "framer-motion";
-import { Box, Check, HeartPulse, type LucideIcon } from "lucide-react";
+import { Bot, Box, Check, type LucideIcon } from "lucide-react";
 import { HeroParticles } from "./HeroParticles";
 import { useHydrationSafeMotion } from "./useHydrationSafeMotion";
 
@@ -17,18 +17,18 @@ const HeroNetworkCanvas = dynamic(
   { ssr: false },
 );
 
-const HEALTHCARE_FEATURES = [
-  "Clinical Documentation",
-  "Coding Automation",
-  "Care Pathway Assist",
-  "HITL Review Queues",
+const AI_FEATURES = [
+  "Custom AI & Agents",
+  "Enterprise Voice AI",
+  "Healthcare AI",
+  "Human Review Built In",
 ] as const;
 
-const SUPPLY_FEATURES = [
-  "Predictive Forecasting",
-  "Inventory Optimization",
-  "Exception Sensing",
-  "Control Tower Views",
+const DATA_FEATURES = [
+  "AI & Data Engineering",
+  "Workflow Automation",
+  "Supply Chain AI",
+  "Enterprise Integration",
 ] as const;
 
 function HospitalMetaphor({ className }: { className?: string }) {
@@ -159,6 +159,19 @@ function FeatureCard({
 export function HeroVisual() {
   const { ready, reduce, enterKey, enterInitial } = useHydrationSafeMotion();
   const ref = useRef<HTMLDivElement>(null);
+  const [showNetwork, setShowNetwork] = useState(false);
+
+  // The 3D layer is decorative: desktop only, and only once the page is idle.
+  useEffect(() => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+    if (!("requestIdleCallback" in window)) {
+      const t = setTimeout(() => setShowNetwork(true), 1500);
+      return () => clearTimeout(t);
+    }
+    const id = requestIdleCallback(() => setShowNetwork(true));
+    return () => cancelIdleCallback(id);
+  }, []);
+
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
 
   const springX = useSpring(0, { stiffness: 60, damping: 18 });
@@ -198,7 +211,7 @@ export function HeroVisual() {
         aria-hidden
       />
 
-      <HeroNetworkCanvas />
+      {showNetwork && <HeroNetworkCanvas />}
       <HeroParticles />
 
       {/* Floor / network rails */}
@@ -311,7 +324,7 @@ export function HeroVisual() {
 
       {/* Glowing AI core + pedestal */}
       <motion.div
-        className="absolute left-1/2 top-[46%] z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
+        className="absolute left-1/2 top-[74%] z-10 sm:top-[46%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
         style={{ x: ready ? coreX : 0, y: ready ? coreY : 0 }}
       >
         <motion.div
@@ -355,9 +368,9 @@ export function HeroVisual() {
 
       <FeatureCard
         id="card-hc"
-        title="Healthcare AI"
-        icon={HeartPulse}
-        items={HEALTHCARE_FEATURES}
+        title="AI Solutions"
+        icon={Bot}
+        items={AI_FEATURES}
         accent="bg-cyan/15 text-cyan"
         className="left-0 top-[2%] sm:left-1 sm:top-[3%]"
         style={{
@@ -370,9 +383,9 @@ export function HeroVisual() {
 
       <FeatureCard
         id="card-sc"
-        title="Supply Chain AI"
+        title="Data & Automation"
         icon={Box}
-        items={SUPPLY_FEATURES}
+        items={DATA_FEATURES}
         accent="bg-emerald/15 text-emerald"
         className="right-0 top-[8%] sm:right-1 sm:top-[6%]"
         style={{

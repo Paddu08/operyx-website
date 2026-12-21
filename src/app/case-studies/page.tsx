@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/primitives/Section";
@@ -6,19 +6,20 @@ import { GlassCard } from "@/components/primitives/GlassCard";
 import { Reveal } from "@/components/primitives/Reveal";
 import { caseStudies } from "@/content/case-studies";
 
-export const metadata: Metadata = {
-  title: "Case Studies",
+export const metadata = pageMetadata({
+  title: "Solution Demonstrations",
   description:
-    "Anonymous enterprise AI outcomes across healthcare and supply chain — illustrative demo values, no customer brand names.",
-};
+    "Illustrative AI solution scenarios for healthcare and supply chain. Sample values, not client results.",
+  path: "/case-studies",
+});
 
 export default function CaseStudiesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Case studies"
-        title="Anonymous enterprise outcomes"
-        description="Illustrative scenarios showing how Operyx AI delivers production-grade results. No real or invented customer brand names. ROI figures are labeled illustrative / demo values."
+        eyebrow="Solution demonstrations"
+        title="Illustrative AI solution scenarios"
+        description="These scenarios show how a solution could work. They are not client engagements, and all figures are sample values."
       />
       <Section>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -26,7 +27,7 @@ export default function CaseStudiesPage() {
             <Reveal key={study.slug} delay={i * 0.04}>
               <Link href={`/case-studies/${study.slug}`} className="block h-full">
                 <GlassCard className="flex h-full flex-col">
-                  <p className="text-xs uppercase tracking-[0.14em] text-cyan">
+                  <p className="text-xs uppercase tracking-[0.14em] text-primary">
                     {study.industry}
                   </p>
                   <h2 className="mt-2 text-lg font-semibold">{study.title}</h2>
@@ -44,7 +45,7 @@ export default function CaseStudiesPage() {
                     ))}
                   </div>
                   <p className="mt-4 text-sm font-medium text-primary">
-                    Read case study →
+                    View demonstration →
                   </p>
                 </GlassCard>
               </Link>

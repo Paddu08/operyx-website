@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/primitives/Section";
 import { GlassCard } from "@/components/primitives/GlassCard";
-import { TechnologyPartners } from "@/components/home/TechnologyPartners";
+import { Partnerships } from "@/components/shared/Partnerships";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Platform",
   description:
     "Operyx Platform — foundation models, agents, RAG, security, observability, multi-cloud.",
-};
+  path: "/platform",
+});
 
 const layers = [
   {
@@ -36,7 +37,7 @@ export default function PlatformPage() {
       <PageHero
         eyebrow="Platform"
         title="Architecture for production AI"
-        description="A composable foundation spanning models, agents, retrieval, security, and observability—ready for healthcare and supply chain workloads."
+        description="A composable foundation spanning models, agents, retrieval, security, and observability."
         cta={{ href: "/request-demo", label: "Book a platform walkthrough" }}
       />
       <Section>
@@ -44,7 +45,7 @@ export default function PlatformPage() {
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {layers.map((layer, idx) => (
             <GlassCard key={layer.title} className="relative">
-              <span className="text-xs font-medium text-cyan">0{idx + 1}</span>
+              <span className="text-xs font-medium text-primary">0{idx + 1}</span>
               <h3 className="mt-2 font-semibold">{layer.title}</h3>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
                 {layer.items.map((item) => (
@@ -55,12 +56,12 @@ export default function PlatformPage() {
           ))}
         </div>
         <p className="mt-8 max-w-3xl text-sm text-muted-foreground">
-          Data plane integrations include technology partners{" "}
+          Data platform integrations include official technology partners{" "}
           {siteConfig.partners.map((p) => p.name).join(" and ")} for lakehouse
-          and analytics workloads—partner brands, not customer logos.
+          and analytics workloads.
         </p>
       </Section>
-      <TechnologyPartners />
+      <Partnerships />
     </>
   );
 }

@@ -17,9 +17,9 @@ const pillars = [
 
 export function PlatformTeaser() {
   return (
-    <Section className="bg-[var(--navy)]/5 dark:bg-white/[0.02]">
+    <Section className="section-alt">
       <Reveal>
-        <p className="text-sm font-medium uppercase tracking-[0.18em] text-emerald">
+        <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
           Platform
         </p>
         <h2 className="mt-3 max-w-2xl text-3xl font-semibold md:text-4xl">
@@ -35,7 +35,7 @@ export function PlatformTeaser() {
         {pillars.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.05}>
             <GlassCard>
-              <p.icon className="h-5 w-5 text-cyan" />
+              <p.icon className="h-5 w-5 text-primary" />
               <h3 className="mt-3 font-semibold">{p.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>
             </GlassCard>

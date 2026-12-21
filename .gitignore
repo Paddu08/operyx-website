@@ -15,7 +15,12 @@
 
 # next.js
 /.next/
+/.next-dev/
 /out/
+/dist/
+
+# zipped builds
+/*.zip
 
 # production
 /build

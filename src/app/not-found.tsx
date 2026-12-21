@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <div className="relative flex flex-1 items-center justify-center overflow-hidden hero-glow">
       <Container className="py-16 text-center">
-        <p className="text-sm font-medium uppercase tracking-[0.18em] text-cyan">
+        <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
           404
         </p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">

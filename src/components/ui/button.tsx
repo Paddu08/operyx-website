@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-brand-gradient text-white shadow-lg shadow-blue-500/20 hover:brightness-110 hover:scale-[1.03]",
+          "bg-[#2457E6] text-white hover:bg-[#1c47c2]",
         secondary:
           "bg-[var(--card)] text-foreground border border-[var(--glass-border)] hover:border-primary/40 hover:scale-[1.02]",
         outline:
@@ -18,9 +18,9 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-11 px-5 py-2",
+        default: "h-12 px-5 py-2",
         sm: "h-9 rounded-lg px-3 text-xs",
-        lg: "h-12 rounded-xl px-7 text-base",
+        lg: "h-[52px] rounded-xl px-7 text-base",
         icon: "h-10 w-10",
       },
     },

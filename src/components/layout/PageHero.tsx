@@ -20,7 +20,7 @@ export function PageHero({
     <div className={cn("relative overflow-hidden hero-glow border-b border-[var(--glass-border)]", className)}>
       <Container className="py-12 md:py-16">
         {eyebrow && (
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-cyan">
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
             {eyebrow}
           </p>
         )}

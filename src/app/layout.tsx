@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { Outfit, Instrument_Serif } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { QueryProvider } from "@/components/providers/QueryProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Analytics } from "@/components/shared/Analytics";
+import { absoluteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: "400",
   display: "swap",
 });
 
@@ -47,7 +48,9 @@ const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: siteConfig.name,
-  url: siteConfig.url,
+  legalName: siteConfig.legalName,
+  sameAs: [siteConfig.linkedin],
+  url: absoluteUrl("/"),
   email: siteConfig.email,
   telephone: siteConfig.phone,
   description: siteConfig.description,
@@ -66,17 +69,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${outfit.variable} ${instrument.variable} antialiased`}>
+      <body className={`${inter.variable} ${manrope.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <QueryProvider>
             <div className="flex min-h-screen flex-col">
+              <a href="#main" className="sr-only focus:not-sr-only focus:p-4">
+                Skip to content
+              </a>
               <Navbar />
-              <main className="flex-1">{children}</main>
+              <main id="main" className="flex-1">{children}</main>
               <Footer />
+              <Analytics />
             </div>
           </QueryProvider>
         </ThemeProvider>

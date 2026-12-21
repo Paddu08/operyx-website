@@ -7,7 +7,7 @@ export function TechnologyPartners() {
   return (
     <Section className="py-12 md:py-14">
       <Reveal>
-        <p className="text-center text-sm font-medium uppercase tracking-[0.18em] text-cyan">
+        <p className="text-center text-sm font-medium uppercase tracking-[0.18em] text-primary">
           Technology partners
         </p>
         <h2 className="mt-3 text-center text-2xl font-semibold md:text-3xl">

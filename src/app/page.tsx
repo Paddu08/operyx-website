@@ -1,30 +1,39 @@
 import { HomeHero } from "@/components/home/HomeHero";
-import { SolutionsOverview } from "@/components/home/SolutionsOverview";
-import { PlatformTeaser } from "@/components/home/PlatformTeaser";
-import { IndustriesStrip } from "@/components/home/IndustriesStrip";
+import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { FeaturesGrid } from "@/components/home/FeaturesGrid";
-import { TrustCapabilities } from "@/components/home/TrustCapabilities";
-import { TechnologyPartners } from "@/components/home/TechnologyPartners";
-import { ProductMockups } from "@/components/home/ProductMockups";
-import { StatsBand } from "@/components/home/StatsBand";
+import { IndustriesStrip } from "@/components/home/IndustriesStrip";
 import { CaseStudyTeasers } from "@/components/home/CaseStudyTeasers";
-import { GlobalDelivery } from "@/components/home/GlobalDelivery";
+import { TrustCapabilities } from "@/components/home/TrustCapabilities";
 import { HomeCTA } from "@/components/home/HomeCTA";
+import { Section } from "@/components/primitives/Section";
+import { Methodology } from "@/components/shared/Methodology";
+import { Partnerships } from "@/components/shared/Partnerships";
+import { TechnologyGroups } from "@/components/shared/TechnologyGroups";
+import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Operyx AI | Custom AI Development & Enterprise Automation",
+  description: siteConfig.description,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <SolutionsOverview />
-      <PlatformTeaser />
-      <IndustriesStrip />
+      <ServicesOverview />
+      <Partnerships />
       <FeaturesGrid />
-      <TrustCapabilities />
-      <TechnologyPartners />
-      <ProductMockups />
-      <StatsBand />
+      <Methodology />
+      <IndustriesStrip />
       <CaseStudyTeasers />
-      <GlobalDelivery />
+      <Section className="section-alt">
+        <h2 className="text-3xl font-semibold md:text-4xl">Technology ecosystem</h2>
+        <TechnologyGroups />
+      </Section>
+      <TrustCapabilities />
       <HomeCTA />
     </>
   );

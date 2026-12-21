@@ -13,7 +13,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={cn("relative py-14 md:py-20", className)}>
+    <section id={id} className={cn("relative py-16 lg:py-24", className)}>
       <Container className={containerClassName}>{children}</Container>
     </section>
   );

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
@@ -9,11 +9,12 @@ import { Button } from "@/components/ui/button";
 import { careers } from "@/content/careers";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Careers",
   description:
-    "Join Operyx AI — build production agents, platforms, and enterprise solutions for healthcare and supply chain.",
-};
+    "Join Operyx AI — build production agents, platforms, and enterprise solutions.",
+  path: "/careers",
+});
 
 export default function CareersPage() {
   return (

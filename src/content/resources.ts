@@ -38,7 +38,7 @@ export const resources: Resource[] = [
     title: "Platform security capabilities overview",
     type: "Brief",
     excerpt:
-      "Capability language for HIPAA-aligned architecture and GDPR-aware design—without fake seals.",
+      "An overview of access control, encryption, audit trails and enterprise integration.",
     body: [
       "Encryption in transit and at rest for sensitive workloads.",
       "RBAC and least-privilege service identities.",

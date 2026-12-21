@@ -1,9 +1,12 @@
 "use client";
 
+import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
+import { submitForm } from "@/lib/submit";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const field =
   "w-full rounded-xl border border-[var(--glass-border)] bg-[var(--glass)] px-3 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -37,50 +40,39 @@ const industries = [
 
 export function DemoBookingForm() {
   const router = useRouter();
-  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
-  const [error, setError] = useState("");
+  const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const minDate = useMemo(() => new Date().toISOString().slice(0, 10), []);
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("loading");
-    setError("");
-    const form = new FormData(e.currentTarget);
-    const payload = Object.fromEntries(form.entries());
+    setIsPending(true);
+    setError(null);
+
+    const { botcheck, ...values } = Object.fromEntries(new FormData(e.currentTarget));
 
     try {
-      const res = await fetch("/api/demo", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Booking failed");
-      }
-      const q = new URLSearchParams({
-        name: String(payload.name || ""),
-        email: String(payload.email || ""),
-        company: String(payload.company || ""),
-        industry: String(payload.industry || ""),
-        meetingType: String(payload.meetingType || ""),
-        date: String(payload.date || ""),
-        time: String(payload.time || ""),
-        timezone: String(payload.timezone || ""),
-      });
-      router.push(`/request-demo/confirmation?${q.toString()}`);
+      await submitForm("New meeting request - Operyx AI", { ...values, ...(botcheck ? { botcheck: true } : {}) });
+      track("meeting_booking");
+      router.push("/thank-you");
     } catch (err) {
-      setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setIsPending(false);
     }
-  }
+  };
 
   return (
-    <form onSubmit={onSubmit} className="glass space-y-4 rounded-2xl p-6 md:p-8">
+    <form
+      onSubmit={handleSubmit}
+      className="glass space-y-4 rounded-2xl p-6 md:p-8"
+    >
+      <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} />
+
       <div>
-        <h2 className="text-lg font-semibold">Book your demo</h2>
+        <h2 className="text-lg font-semibold">Request a meeting</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Choose a slot and share context — we&apos;ll confirm by email with a calendar invite.
+          Choose a preferred time and we will reply by email to confirm. Do not include patient or other sensitive personal information.
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -153,17 +145,18 @@ export function DemoBookingForm() {
           placeholder="Workflows, integrations, or questions for the session"
         />
       </label>
-      <input
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
-        className="absolute left-[-9999px] h-0 w-0 opacity-0"
-        aria-hidden
-      />
-      {status === "error" && <p className="text-sm text-red-400">{error}</p>}
-      <Button type="submit" disabled={status === "loading"} className="w-full sm:w-auto">
-        {status === "loading" ? "Booking…" : "Confirm demo request"}
+      <label className="flex items-start gap-3 text-sm">
+        <input type="checkbox" name="consent" value="yes" required className="mt-0.5 h-5 w-5 shrink-0" />
+        <span>
+          I agree that Operyx AI may use these details to respond, as described in the{" "}
+          <Link href="/privacy" className="text-primary underline">privacy policy</Link>.
+        </span>
+      </label>
+      {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>}
+      <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
+        {isPending ? "Sending…" : "Request meeting"}
       </Button>
     </form>
   );
 }
+

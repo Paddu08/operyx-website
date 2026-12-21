@@ -11,19 +11,19 @@ export function CaseStudyTeasers() {
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-royal">
-              Case studies
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
+              Work
             </p>
             <h2 className="mt-3 text-3xl font-semibold md:text-4xl">
-              Anonymous enterprise outcomes
+              Solution demonstrations
             </h2>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-              No real or invented customer brand names. ROI figures are labeled
-              illustrative / demo values.
+              Illustrative scenarios, not client engagements. Client work is listed
+              separately and published only with documented approval.
             </p>
           </div>
-          <Link href="/case-studies" className="text-sm font-medium text-primary">
-            All case studies →
+          <Link href="/work" className="text-sm font-medium text-primary">
+            See our work →
           </Link>
         </div>
       </Reveal>
@@ -32,7 +32,7 @@ export function CaseStudyTeasers() {
           <Reveal key={c.slug} delay={i * 0.05}>
             <Link href={`/case-studies/${c.slug}`}>
               <GlassCard className="h-full">
-                <p className="text-xs uppercase tracking-[0.14em] text-cyan">
+                <p className="text-xs uppercase tracking-[0.14em] text-primary">
                   {c.industry}
                 </p>
                 <h3 className="mt-2 text-lg font-semibold">{c.title}</h3>

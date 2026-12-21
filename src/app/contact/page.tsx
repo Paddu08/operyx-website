@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/primitives/Section";
 import { GlassCard } from "@/components/primitives/GlassCard";
@@ -8,10 +8,11 @@ import { AddressActions } from "@/components/contact/AddressActions";
 import { siteConfig } from "@/lib/site";
 import { Mail, Phone, Globe } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description: `Contact ${siteConfig.name} — ${siteConfig.phone}, ${siteConfig.email}, Chennai registered office.`,
-};
+  path: "/contact",
+});
 
 const contactJsonLd = {
   "@context": "https://schema.org",
@@ -43,7 +44,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Talk with the Operyx team"
-        description="Reach us for demos, partnerships, or architecture conversations."
+        description="Tell us about a project, a technology partnership or a general question."
       />
       <Section>
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -52,21 +53,21 @@ export default function ContactPage() {
               <GlassCard hover={false}>
                 <div className="space-y-4 text-sm">
                   <a href={siteConfig.phoneHref} className="flex items-center gap-3 hover:text-primary">
-                    <Phone className="h-4 w-4 text-cyan" />
+                    <Phone className="h-4 w-4 text-primary" />
                     {siteConfig.phone}
                   </a>
                   <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-3 hover:text-primary">
-                    <Mail className="h-4 w-4 text-cyan" />
+                    <Mail className="h-4 w-4 text-primary" />
                     {siteConfig.email}
                   </a>
                   <a
-                    href={siteConfig.website}
+                    href={siteConfig.linkedin}
                     className="flex items-center gap-3 hover:text-primary"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Globe className="h-4 w-4 text-cyan" />
-                    {siteConfig.website}
+                    <Globe className="h-4 w-4 text-primary" />
+                    LinkedIn
                   </a>
                 </div>
                 <div className="mt-6 border-t border-[var(--glass-border)] pt-6">

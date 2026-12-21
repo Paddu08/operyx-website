@@ -15,7 +15,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Why observability, HITL, and governance matter more than demo accuracy for healthcare and supply chain AI.",
     date: "2026-05-12",
-    readingTime: "6 min",
+    readingTime: "1 min",
     tags: ["Platform", "Governance"],
     body: [
       "Most AI pilots stall when they meet production constraints: access control, auditability, latency budgets, and change management.",
@@ -29,7 +29,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "How specialty templates, review queues, and audit trails keep documentation copilots safe and useful.",
     date: "2026-04-02",
-    readingTime: "5 min",
+    readingTime: "1 min",
     tags: ["Healthcare"],
     body: [
       "Documentation assistance should reduce friction—not invent clinical facts.",
@@ -43,7 +43,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Visibility is necessary but insufficient. Supply networks need ranked exceptions and playbook-ready agents.",
     date: "2026-03-18",
-    readingTime: "7 min",
+    readingTime: "1 min",
     tags: ["Supply Chain"],
     body: [
       "Modern logistics teams already drown in alerts. Adding another dashboard rarely changes outcomes.",

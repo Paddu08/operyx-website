@@ -13,7 +13,7 @@ export function GlobalDelivery() {
   return (
     <Section>
       <Reveal>
-        <p className="text-sm font-medium uppercase tracking-[0.18em] text-royal">
+        <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
           Global delivery
         </p>
         <h2 className="mt-3 max-w-2xl text-3xl font-semibold md:text-4xl">

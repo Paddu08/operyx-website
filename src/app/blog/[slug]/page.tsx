@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { siteConfig } from "@/lib/site";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/primitives/Section";
 import { Reveal } from "@/components/primitives/Reveal";
@@ -22,10 +26,12 @@ export async function generateMetadata({
   const post = getBlogPost(slug);
   if (!post) return { title: "Blog" };
 
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
-  };
+    path: `/blog/${slug}`,
+    type: "article",
+  });
 }
 
 function formatDate(iso: string) {
@@ -43,6 +49,19 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: post.date,
+          mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+          author: { "@type": "Organization", name: siteConfig.name },
+          publisher: { "@type": "Organization", name: siteConfig.legalName },
+        }}
+      />
+      <Breadcrumbs items={[{ name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }]} />
       <PageHero
         eyebrow="Blog"
         title={post.title}
@@ -58,7 +77,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-[var(--glass-border)] bg-[var(--glass)] px-2.5 py-1 text-xs text-cyan"
+                className="rounded-full border border-[var(--glass-border)] bg-[var(--glass)] px-2.5 py-1 text-xs text-primary"
               >
                 {tag}
               </span>
@@ -86,7 +105,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <Link href="/blog">← All posts</Link>
             </Button>
             <Button asChild>
-              <Link href="/request-demo">Request a demo</Link>
+              <Link href="/contact">Discuss Your AI Project</Link>
             </Button>
           </div>
         </Reveal>

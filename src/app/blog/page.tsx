@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/primitives/Section";
@@ -6,11 +6,12 @@ import { GlassCard } from "@/components/primitives/GlassCard";
 import { Reveal } from "@/components/primitives/Reveal";
 import { blogPosts } from "@/content/blog";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Blog",
   description:
     "Perspectives on production-grade enterprise AI for healthcare and supply chain from the Operyx AI team.",
-};
+  path: "/blog",
+});
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", {
@@ -51,7 +52,7 @@ export default function BlogPage() {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-[var(--glass-border)] bg-[var(--glass)] px-2.5 py-1 text-xs text-cyan"
+                        className="rounded-full border border-[var(--glass-border)] bg-[var(--glass)] px-2.5 py-1 text-xs text-primary"
                       >
                         {tag}
                       </span>

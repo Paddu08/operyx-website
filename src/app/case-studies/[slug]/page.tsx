@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/primitives/Section";
 import { GlassCard } from "@/components/primitives/GlassCard";
@@ -26,10 +28,12 @@ export async function generateMetadata({
   const study = getCaseStudy(slug);
   if (!study) return { title: "Case Study" };
 
-  return {
+  return pageMetadata({
     title: study.title,
     description: study.summary,
-  };
+    path: `/case-studies/${slug}`,
+    type: "website",
+  });
 }
 
 export default async function CaseStudyDetailPage({ params }: PageProps) {
@@ -39,17 +43,18 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <Breadcrumbs items={[{ name: "Demonstrations", path: "/case-studies" }, { name: study.title, path: `/case-studies/${study.slug}` }]} />
       <PageHero
         eyebrow={study.industry}
         title={study.title}
         description={study.summary}
-        cta={{ href: "/request-demo", label: "Discuss a similar rollout" }}
+        cta={{ href: "/contact", label: "Discuss a similar rollout" }}
       />
 
       <Section className="py-10 md:py-14">
         <Reveal>
-          <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
-            Outcome metrics on this page are{" "}
+          <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-200">
+            This is a solution demonstration, not a client engagement. Figures are{" "}
             <span className="font-semibold">{study.roiNote}</span>.
           </div>
         </Reveal>
@@ -97,7 +102,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
 
       <Section className="py-0 md:py-4">
         <Reveal>
-          <h2 className="text-2xl font-semibold">Outcomes</h2>
+          <h2 className="text-2xl font-semibold">Sample outcomes</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {study.roiNote}
           </p>
@@ -106,7 +111,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
           {study.outcomes.map((outcome, i) => (
             <Reveal key={outcome.label} delay={i * 0.05}>
               <GlassCard className="text-center">
-                <p className="text-3xl font-semibold text-cyan">{outcome.value}</p>
+                <p className="text-3xl font-semibold text-primary">{outcome.value}</p>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {outcome.label}
                 </p>
@@ -146,10 +151,10 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Button asChild variant="outline">
-              <Link href="/case-studies">← All case studies</Link>
+              <Link href="/case-studies">← All demonstrations</Link>
             </Button>
             <Button asChild>
-              <Link href="/request-demo">Request a demo</Link>
+              <Link href="/contact">Discuss Your AI Project</Link>
             </Button>
           </div>
         </Reveal>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/primitives/Section";
@@ -6,11 +6,12 @@ import { GlassCard } from "@/components/primitives/GlassCard";
 import { Reveal } from "@/components/primitives/Reveal";
 import { resources } from "@/content/resources";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Resources",
   description:
     "Guides, whitepapers, and briefs on healthcare AI readiness, supply chain decisioning, and platform security from Operyx AI.",
-};
+  path: "/resources",
+});
 
 export default function ResourcesPage() {
   return (
@@ -26,7 +27,7 @@ export default function ResourcesPage() {
             <Reveal key={resource.slug} delay={i * 0.05}>
               <Link href={`/resources/${resource.slug}`} className="block h-full">
                 <GlassCard className="flex h-full flex-col">
-                  <span className="text-xs font-medium uppercase tracking-[0.14em] text-royal">
+                  <span className="text-xs font-medium uppercase tracking-[0.14em] text-primary">
                     {resource.type}
                   </span>
                   <h2 className="mt-2 text-lg font-semibold">{resource.title}</h2>

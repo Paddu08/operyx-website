@@ -1,14 +1,19 @@
+import { industries } from "@/content/industries";
+import { services } from "@/content/services";
+import { solutions } from "@/content/solutions";
+
 export const siteConfig = {
   name: "Operyx AI",
-  legalName: "Operyx AI",
-  tagline: "Enterprise AI for Healthcare & Supply Chain",
+  legalName: "Operyx AI Solutions Pvt Ltd",
+  tagline: "Your Business. Your Challenges. Our AI Engineering.",
   description:
-    "Operyx AI builds production-grade AI platforms for healthcare and supply chain — secure, observable, and designed for enterprise outcomes.",
+    "Operyx AI designs and builds custom AI agents, Voice AI, intelligent automation, healthcare AI and enterprise data engineering solutions for global businesses.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://operyxai.com",
   phone: "+91 9087358340",
   phoneHref: "tel:+919087358340",
   email: "founders@operyxai.com",
   website: "https://operyxai.com",
+  linkedin: "https://www.linkedin.com/company/operyx-ai/",
   address: {
     lines: [
       "Registered Office",
@@ -22,25 +27,36 @@ export const siteConfig = {
       "https://www.google.com/maps/dir/?api=1&destination=Chromepet%2C%20Chennai%2C%20Tamil%20Nadu",
   },
   trust: {
-    dpiit: "DPIIT Registered Startup",
+    dpiit: "DPIIT-registered startup",
   },
   partners: [
-    { name: "Snowflake", role: "Technology Partner" },
-    { name: "Databricks", role: "Technology Partner" },
+    { name: "Snowflake", role: "Official technology partner" },
+    { name: "Databricks", role: "Official technology partner" },
   ],
 } as const;
 
 export const navLinks = [
+  { label: "Services", children: services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })) },
+  { label: "Industries", children: industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}` })) },
   {
     label: "Solutions",
     children: [
+      ...solutions.map((s) => ({ label: s.name, href: `/solutions/${s.slug}` })),
+      { label: "Supply Chain Intelligence", href: "/solutions/supply-chain-ai" },
       { label: "Healthcare AI", href: "/solutions/healthcare-ai" },
-      { label: "Supply Chain AI", href: "/solutions/supply-chain-ai" },
     ],
   },
-  { label: "Industries", href: "/industries" },
-  { label: "Platform", href: "/platform" },
-  { label: "Resources", href: "/resources" },
-  { label: "Company", href: "/company" },
+  { label: "Technology", href: "/technology" },
+  { label: "Work", href: "/work" },
+  { label: "Partnerships", href: "/partnerships" },
+  {
+    label: "Company",
+    children: [
+      { label: "About", href: "/company" },
+      { label: "Careers", href: "/careers" },
+      { label: "Resources", href: "/resources" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
   { label: "Contact", href: "/contact" },
-] as const;
+];

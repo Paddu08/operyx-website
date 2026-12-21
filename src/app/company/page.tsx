@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { BadgeCheck, MapPin } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
@@ -6,14 +5,17 @@ import { Section } from "@/components/primitives/Section";
 import { GlassCard } from "@/components/primitives/GlassCard";
 import { Reveal } from "@/components/primitives/Reveal";
 import { Button } from "@/components/ui/button";
-import { TechnologyPartners } from "@/components/home/TechnologyPartners";
+import { Methodology } from "@/components/shared/Methodology";
+import { Partnerships } from "@/components/shared/Partnerships";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Company",
+export const metadata = pageMetadata({
+  title: "About",
   description:
-    "About Operyx AI — enterprise AI for healthcare and supply chain, DPIIT registered startup based in Chennai, India.",
-};
+    "Operyx AI Solutions Pvt Ltd is a Chennai-based, DPIIT-registered startup building custom AI and enterprise engineering solutions.",
+  path: "/company",
+});
 
 const values = [
   {
@@ -26,7 +28,7 @@ const values = [
   },
   {
     title: "Industry depth",
-    desc: "Healthcare and supply chain workflows demand domain-aware agents, not generic chatbots.",
+    desc: "Each industry has its own processes, rules and data. We design for them from the start.",
   },
 ];
 
@@ -35,39 +37,47 @@ export default function CompanyPage() {
     <>
       <PageHero
         eyebrow="Company"
-        title="Building enterprise AI that survives production"
-        description={siteConfig.description}
-        cta={{ href: "/request-demo", label: "Request a demo" }}
+        title="Your Business. Your Challenges. Our AI Engineering."
+        description="Global custom AI solutions and enterprise engineering partner, based in Chennai, India."
+        cta={{ href: "/contact", label: "Discuss Your AI Project" }}
       />
 
       <Section>
         <Reveal>
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-medium text-emerald-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground">
             <BadgeCheck className="h-4 w-4" />
             {siteConfig.trust.dpiit}
           </div>
         </Reveal>
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
           <Reveal delay={0.05}>
-            <h2 className="text-2xl font-semibold">Our mission</h2>
+            <h2 className="text-2xl font-semibold">About Operyx AI</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              Operyx AI helps regulated healthcare organizations and complex supply
-              networks deploy AI that is secure, observable, and accountable. We
-              combine foundation models, retrieval, and agent runtimes with
-              human-in-the-loop controls — so teams move faster without sacrificing
-              trust.
+              Operyx AI Solutions Pvt Ltd is a Chennai-based, DPIIT-registered technology startup focused on building
+              customized AI and enterprise engineering solutions. We help businesses move from AI opportunity to
+              practical implementation through custom AI applications, intelligent automation, voice solutions and
+              modern data platforms. Our approach combines business understanding, production-first engineering,
+              integration and human oversight to create solutions aligned with each organisation&apos;s requirements.
             </p>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              We are a {siteConfig.trust.dpiit.toLowerCase()}, headquartered in
-              Chennai with global delivery capability. Our platform integrates with
-              modern data infrastructure through technology partnerships — partner
-              brands, not customer references.
+            <h2 className="mt-8 text-2xl font-semibold">Mission</h2>
+            <p className="mt-3 text-muted-foreground leading-relaxed">
+              To help organisations deploy useful, secure and accountable AI across critical business workflows — from
+              customer engagement and operational automation to clinical documentation and supply chain decisioning.
+            </p>
+            <h2 className="mt-8 text-2xl font-semibold">Vision</h2>
+            <p className="mt-3 text-muted-foreground leading-relaxed">
+              A future where businesses can adopt AI with confidence: solutions that are useful, auditable, integrated
+              and designed to scale.
+            </p>
+            <h2 className="mt-8 text-2xl font-semibold">Delivery model</h2>
+            <p className="mt-3 text-muted-foreground leading-relaxed">
+              India-based delivery with support for international client engagements.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
             <GlassCard hover={false}>
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-cyan" />
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div>
                   <h3 className="font-semibold">Registered office</h3>
                   {siteConfig.address.lines.map((line) => (
@@ -118,7 +128,8 @@ export default function CompanyPage() {
         </div>
       </Section>
 
-      <TechnologyPartners />
+      <Methodology />
+      <Partnerships />
 
       <Section>
         <Reveal>
@@ -127,15 +138,14 @@ export default function CompanyPage() {
               Let&apos;s talk about your roadmap
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Book a demo or reach out for an architecture conversation tailored to
-              your healthcare or supply chain workflows.
+              Tell us about the business problem you want to solve.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button asChild size="lg">
-                <Link href="/request-demo">Request demo</Link>
+                <Link href="/contact">Discuss Your AI Project</Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link href="/contact">Contact us</Link>
+                <Link href="/careers">Careers</Link>
               </Button>
             </div>
           </div>
